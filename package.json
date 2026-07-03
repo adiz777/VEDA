@@ -1,0 +1,40 @@
+{
+  "name": "veda",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A portable Personal Intelligence Operating System",
+  "workspaces": [
+    "packages/*",
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "build": "npm run build:shared && npm run build:packages && npm run build:apps",
+    "build:shared": "npm run build -w @veda/shared",
+    "build:packages": "npm run build -w @veda/core -w @veda/memory -w @veda/ai -w @veda/vision -w @veda/forge -w @veda/connectors",
+    "build:apps": "npm run build -w @veda/frontend -w @veda/backend",
+    "dev": "npm run dev --workspaces --if-present",
+    "lint": "eslint . --ext .ts,.tsx",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md}\"",
+    "test": "npm run test --workspaces --if-present",
+    "clean": "npm run clean --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.2.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/VEDA.git"
+  },
+  "license": "MIT"
+}
